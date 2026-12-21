@@ -8,7 +8,8 @@
 </script>
 
 <script>
-  // PDF download tracking: fires a GA4 "pdf_download" event on any click of a link to a .pdf
+  /* PDF download tracking: fires a GA4 "pdf_download" event on any click of a link to a .pdf.
+     Note: this site's compress layout strips newlines, so no // comments here. */
   (function () {
     function trackPdf(e) {
       var el = e.target;
