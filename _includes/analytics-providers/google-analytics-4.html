@@ -6,3 +6,26 @@
 
   gtag('config', '{{site.analytics.google.tracking_id}}');
 </script>
+
+<script>
+  // PDF download tracking: fires a GA4 "pdf_download" event on any click of a link to a .pdf
+  (function () {
+    function trackPdf(e) {
+      var el = e.target;
+      var a = el && el.closest ? el.closest('a[href]') : null;
+      if (!a) return;
+      var url;
+      try { url = new URL(a.getAttribute('href'), window.location.href); } catch (err) { return; }
+      if (!/\.pdf$/i.test(url.pathname)) return;
+      gtag('event', 'pdf_download', {
+        file_name: decodeURIComponent(url.pathname.split('/').pop()),
+        file_extension: 'pdf',
+        link_url: url.href,
+        link_domain: url.hostname,
+        link_text: (a.textContent || '').trim().slice(0, 100)
+      });
+    }
+    document.addEventListener('click', trackPdf, true);
+    document.addEventListener('auxclick', trackPdf, true);
+  })();
+</script>
